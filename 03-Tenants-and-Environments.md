@@ -7,7 +7,7 @@ Four Entra ID tenants host Azure resources:
 | Tenant/environment | Purpose |
 |---|---|
 | Primary DfE `education.gov.uk` tenant | Corporate tenant containing Tier 1 and the strategic ELZ |
-| SIP/CIP platform tenant | Flexible service-subscription model developed outside Tier 1 |
+| CIP platform tenant | Flexible service-subscription model developed outside Tier 1 |
 | FCS tenant | Inherited funding-service estate, mainly production/pre-production |
 | CDS tenant | Inherited citizen/digital-service estate, mainly development/test |
 
