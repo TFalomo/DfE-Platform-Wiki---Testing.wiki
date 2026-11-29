@@ -18,6 +18,5 @@
 - [Operations and ownership](15-Operations-and-Ownership)
 - [Backup, DR and cyber recovery](16-Backup-DR-and-Cyber-Recovery)
 - [Migration and roadmap](17-Migration-and-Roadmap)
-- [Service dependencies](18-Service-Dependencies)
 - [Service onboarding](19-Service-Onboarding)
 - [Glossary](Glossary)
