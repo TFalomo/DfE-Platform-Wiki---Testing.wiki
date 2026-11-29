@@ -20,5 +20,4 @@
 - [Migration and roadmap](17-Migration-and-Roadmap)
 - [Service dependencies](18-Service-Dependencies)
 - [Service onboarding](19-Service-Onboarding)
-- [Architecture decisions](20-Architecture-Decisions)
 - [Glossary](Glossary)
