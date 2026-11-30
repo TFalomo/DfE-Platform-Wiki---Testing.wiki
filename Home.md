@@ -1,46 +1,22 @@
-# DfE Azure Platform
+# DfE Azure Platform Wiki
 
-> **Purpose:** A practical technical reference for understanding, governing, operating and evolving the DfE Azure platform.
+This wiki is the technical entry point for the DfE Azure estate. It describes the **current platform**, the **strategic Enterprise Landing Zone (ELZ)**, the networking and identity foundations, the major legacy estates, and the transition path toward a more standard, service-owned and automated platform.
 
-## Platform at a glance
+## How to use this wiki
 
-DfE operates a hybrid, multi-tenant Azure estate. The strategic direction is the **Enterprise Landing Zone (ELZ)** in the primary DfE tenant, with centrally governed platform services and service-owned application landing zones.
+- Start with [Platform Architecture](01-Platform-Architecture) for the big picture.
+- Use [Landing Zones and Subscriptions](02-Landing-Zones-and-Subscriptions) when onboarding or designing a service.
+- Use [Network and Connectivity](03-Network-and-Connectivity) to understand Prisma Access, vWAN, Cloud NGFW, WAFs and corporate connectivity.
+- Use [Identity, Access and Governance](06-Identity-Access-and-Governance) for Entra ID, RBAC, PIM, management groups and Azure Policy.
+- Use [Engineering and Automation](08-Engineering-and-Automation) for IaC, CI/CD and the manual-dependency problem.
+- Use [Operations and Recovery](09-Operations-Resilience-and-Recovery) for ownership, monitoring, backup, DR and cyber recovery.
 
-```mermaid
-flowchart LR
-  U[Office and remote users] --> P[Prisma Access]
-  P --> V[Azure Virtual WAN]
-  V --> F[Palo Alto Cloud NGFW]
-  F --> A[Application landing zones]
-  A --> W[Business workloads]
-  I[Entra ID and AD-integrated identity] --> A
-  G[Management groups, policy and RBAC] --> A
-```
+## Architecture status language
 
-## Start here
+- **Strategic target**: preferred design for new services.
+- **Current**: known operating model.
+- **Transition**: being migrated or standardised.
+- **Legacy**: retained for existing workloads, not the default for new design.
+- **Validate**: time-sensitive or owner-controlled information that must be checked before being treated as authoritative.
 
-- [Platform overview](01-Platform-Overview)
-- [Enterprise Landing Zone](02-Enterprise-Landing-Zone)
-- [Tenants and environments](03-Tenants-and-Environments)
-- [Network architecture](04-Network-Architecture)
-- [Identity and privileged access](09-Identity-and-Access)
-- [Governance and Azure Policy](12-Governance-and-Azure-Policy)
-- [Operations and ownership](15-Operations-and-Ownership)
-- [Migration and roadmap](17-Migration-and-Roadmap)
-
-## Architectural principles
-
-1. **Central guardrails, service autonomy.** Platform teams provide shared connectivity, identity integration, DNS, policy and security controls. Service teams design, deploy and support workloads within those controls.
-2. **UK South is the default target pattern.** New services generally use separate development, test and production subscriptions connected to a secure vWAN hub.
-3. **Legacy is not the target state.** Tier 1 and legacy West Europe patterns must be clearly labelled to avoid reuse by new services.
-4. **Identity and DNS are platform dependencies.** They must be designed and recovered as Tier 0 services.
-5. **Availability is not recovery.** High availability, disaster recovery and cyber recovery require separate evidence and tests.
-6. **Infrastructure should be reproducible.** Infrastructure as Code and reviewed pipelines are preferred to portal-built resources.
-
-## Documentation status labels
-
-- **Current:** Observed operating model.
-- **Target:** Intended strategic architecture.
-- **Legacy:** Retained for existing workloads only.
-- **Transition:** Migration or standardisation in progress.
-- **Validate:** Requires current owner confirmation.
+> **Handling note:** source network diagrams are marked OFFICIAL SENSITIVE. Do not copy them to a public repository. Use only an appropriately controlled DfE GitHub location and preserve the required information classification.
